@@ -67,11 +67,11 @@ export default function RootLayout({ children }) {
         </Script>
 
         {/*
-          Google Ads Free Estimate Form Submission conversion.
-          Google generated this as a click snippet, but the site calls it only after
+          Free Estimate Form Submission conversions.
+          The site reports Google Ads and Meta Lead conversions only after
           /api/estimate succeeds so fake/failed button clicks are not counted.
         */}
-        <Script id="google-ads-form-submission-conversion" strategy="afterInteractive">
+        <Script id="estimate-form-conversions" strategy="afterInteractive">
           {`
             (function () {
               const sendTo = '${GOOGLE_ADS_ID}/${GOOGLE_ADS_FORM_SUBMISSION_LABEL}';
@@ -93,8 +93,8 @@ export default function RootLayout({ children }) {
                 return false;
               };
 
-              if (window.__magicGloveGoogleAdsPatch) return;
-              window.__magicGloveGoogleAdsPatch = true;
+              if (window.__magicGloveConversionPatch) return;
+              window.__magicGloveConversionPatch = true;
 
               const originalFetch = window.fetch;
               if (typeof originalFetch !== 'function') return;
@@ -110,8 +110,14 @@ export default function RootLayout({ children }) {
 
                   if (url && String(url).includes('/api/estimate') && method === 'POST' && response.ok) {
                     response.clone().json().then(function (data) {
-                      if (data && data.ok && typeof window.gtag_report_conversion === 'function') {
-                        window.gtag_report_conversion();
+                      if (data && data.ok) {
+                        if (typeof window.gtag_report_conversion === 'function') {
+                          window.gtag_report_conversion();
+                        }
+
+                        if (typeof window.fbq === 'function') {
+                          window.fbq('track', 'Lead');
+                        }
                       }
                     }).catch(function () {});
                   }
