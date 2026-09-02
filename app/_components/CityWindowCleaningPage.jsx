@@ -60,7 +60,6 @@ export default function CityWindowCleaningPage({ city, areaDescription, nearbyAr
     service: "Residential Window Cleaning",
     propertyType: "Residential",
     bestTime: "Morning (9–12)",
-    preferredContact: "Text",
     referralSource: "Landing Page",
     comments: "",
   });
@@ -213,7 +212,7 @@ export default function CityWindowCleaningPage({ city, areaDescription, nearbyAr
           <div className="quoteIntro">
             <span className="quotePill">Free quote</span>
             <h2>Get your window cleaning quote</h2>
-            <p>Fill this out and we’ll reach out shortly. For fastest pricing, mention photos in the comments.</p>
+            <p>Your quote will be provided in person. This allows us to inspect your windows and provide the most detailed and accurate quote possible.</p>
           </div>
           <div className="quoteGrid">
             <form onSubmit={submit} className="quoteForm">
@@ -226,7 +225,6 @@ export default function CityWindowCleaningPage({ city, areaDescription, nearbyAr
                 <label>How did you hear about us?<select name="referralSource" value={form.referralSource} onChange={change}><option>Landing Page</option><option>Business Card/Door Hanger</option><option>Referred</option><option>Google</option><option>Instagram/Facebook</option><option>Other</option></select></label>
                 <label>Property Type<select name="propertyType" value={form.propertyType} onChange={change}><option>Residential</option><option>Commercial</option></select></label>
                 <label>Best Time<select name="bestTime" value={form.bestTime} onChange={change}><option>Morning (9–12)</option><option>Afternoon (12–4)</option><option>Evening (4–7)</option><option>Anytime</option></select></label>
-                <label>Preferred Contact<select name="preferredContact" value={form.preferredContact} onChange={change}><option>Text</option><option>Call</option><option>Email</option></select></label>
                 <label className="wide">Comments<textarea name="comments" value={form.comments} onChange={change} placeholder="Example: 2-story home, heavy water spots, prefer Saturday..." /></label>
               </div>
               <div className="formActions">
