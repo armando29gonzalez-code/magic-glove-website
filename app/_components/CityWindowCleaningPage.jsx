@@ -212,7 +212,7 @@ export default function CityWindowCleaningPage({ city, areaDescription, nearbyAr
           <div className="quoteIntro">
             <span className="quotePill">Free quote</span>
             <h2>Get your window cleaning quote</h2>
-            <p>Your quote will be provided in person. This allows us to inspect your windows and provide the most detailed and accurate quote possible.</p>
+            <p>Tell us about your home and we’ll contact you shortly.</p>
           </div>
           <div className="quoteGrid">
             <form onSubmit={submit} className="quoteForm">
