@@ -1,5 +1,6 @@
 export default function sitemap() {
   return [
+    { url: "https://www.magicglovecleaning.com/privacy-policy", lastModified: new Date("2026-12-01"), changeFrequency: "yearly", priority: 0.3 },
     {
       url: "https://www.magicglovecleaning.com",
       lastModified: new Date(),

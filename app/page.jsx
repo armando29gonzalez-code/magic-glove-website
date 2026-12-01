@@ -329,6 +329,7 @@ function AppShell({ business, children }) {
               <a href="#/" onClick={() => setTimeout(() => scrollToId("services"), 0)}>Services</a>
               <a href="#/" onClick={() => setTimeout(() => scrollToId("estimate"), 0)}>Estimate</a>
               <a href="#/community">Community Commitment</a>
+              <a href="/privacy-policy">Privacy Policy</a>
             </div>
           </div>
 
